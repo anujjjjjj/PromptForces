@@ -1,0 +1,94 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  body {
+    @apply bg-deep-navy text-white font-body antialiased;
+  }
+}
+
+@layer components {
+  .glass-panel {
+    @apply bg-surface/70 backdrop-blur-md border border-white/10 rounded-xl;
+    box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.37);
+  }
+
+  .glass-panel-hover {
+    @apply glass-panel transition-all duration-300;
+  }
+
+  .glass-panel-hover:hover {
+    @apply border-cyber-cyan/30 bg-surface/80;
+    box-shadow: 0 8px 32px 0 rgba(0, 245, 255, 0.15);
+  }
+
+  .btn-primary {
+    @apply px-6 py-3 bg-gradient-to-r from-cyber-cyan to-cyan-400 text-deep-navy font-bold rounded-lg
+           transition-all duration-300 transform hover:scale-105 active:scale-95
+           shadow-lg shadow-cyber-cyan/25 hover:shadow-cyber-cyan/50;
+  }
+
+  .btn-secondary {
+    @apply px-6 py-3 border-2 border-cyber-cyan text-cyber-cyan font-semibold rounded-lg
+           transition-all duration-300 transform hover:scale-105 active:scale-95
+           hover:bg-cyber-cyan/10;
+  }
+
+  .btn-danger {
+    @apply px-6 py-3 bg-gradient-to-r from-hot-pink to-pink-500 text-white font-bold rounded-lg
+           transition-all duration-300 transform hover:scale-105 active:scale-95
+           shadow-lg shadow-hot-pink/25 hover:shadow-hot-pink/50;
+  }
+
+  .input-field {
+    @apply w-full px-4 py-3 bg-surface border border-white/20 rounded-lg text-white
+           placeholder-text-muted focus:outline-none focus:border-cyber-cyan
+           transition-colors duration-300;
+  }
+
+  .input-field:focus {
+    box-shadow: 0 0 20px rgba(0, 245, 255, 0.2);
+  }
+
+  .glow-text-cyan {
+    text-shadow: 0 0 10px rgba(0, 245, 255, 0.5), 0 0 20px rgba(0, 245, 255, 0.3);
+  }
+
+  .glow-text-pink {
+    text-shadow: 0 0 10px rgba(255, 46, 151, 0.5), 0 0 20px rgba(255, 46, 151, 0.3);
+  }
+
+  .gradient-text {
+    @apply bg-gradient-to-r from-cyber-cyan via-purple-400 to-hot-pink bg-clip-text text-transparent;
+  }
+}
+
+/* Matrix code rain animation background */
+@keyframes code-rain {
+  0% { transform: translateY(-100%); }
+  100% { transform: translateY(100vh); }
+}
+
+.code-rain {
+  animation: code-rain 10s linear infinite;
+}
+
+/* Typing indicator animation */
+.typing-indicator span {
+  animation: typing 1s infinite;
+}
+
+.typing-indicator span:nth-child(2) {
+  animation-delay: 0.2s;
+}
+
+.typing-indicator span:nth-child(3) {
+  animation-delay: 0.4s;
+}
+
+/* Custom selection */
+::selection {
+  background-color: rgba(0, 245, 255, 0.3);
+  color: white;
+}
