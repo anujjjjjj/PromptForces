@@ -12,7 +12,7 @@ import type {
 
 type TypedSocket = Socket<ServerToClientEvents, ClientToServerEvents>;
 
-type GameView = 'home' | 'lobby' | 'game' | 'judging' | 'results';
+type GameView = 'landing' | 'home' | 'lobby' | 'game' | 'judging' | 'results';
 
 interface GameContextType {
   socket: TypedSocket | null;
@@ -40,6 +40,7 @@ interface GameContextType {
   returnToLobby: () => void;
   leaveRoom: () => void;
   clearError: () => void;
+  navigateToHome: () => void;
 }
 
 const GameContext = createContext<GameContextType | null>(null);
@@ -47,7 +48,7 @@ const GameContext = createContext<GameContextType | null>(null);
 export function GameProvider({ children }: { children: ReactNode }) {
   const [socket, setSocket] = useState<TypedSocket | null>(null);
   const [connected, setConnected] = useState(false);
-  const [currentView, setCurrentView] = useState<GameView>('home');
+  const [currentView, setCurrentView] = useState<GameView>('landing');
   const [room, setRoom] = useState<RoomState | null>(null);
   const [playerId, setPlayerId] = useState<string | null>(null);
   const [playerName, setPlayerName] = useState('');
@@ -273,6 +274,10 @@ export function GameProvider({ children }: { children: ReactNode }) {
     setError(null);
   }, []);
 
+  const navigateToHome = useCallback(() => {
+    setCurrentView('home');
+  }, []);
+
   return (
     <GameContext.Provider value={{
       socket,
@@ -298,7 +303,8 @@ export function GameProvider({ children }: { children: ReactNode }) {
       nextRound,
       returnToLobby,
       leaveRoom,
-      clearError
+      clearError,
+      navigateToHome
     }}>
       {children}
     </GameContext.Provider>

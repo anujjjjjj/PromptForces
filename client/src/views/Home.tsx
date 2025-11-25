@@ -4,10 +4,14 @@ import { useGame } from '../context/GameContext';
 import GlassPanel from '../components/GlassPanel';
 
 export default function Home() {
-  const { playerName, setPlayerName, createRoom, joinRoom, connected } = useGame();
+  const { playerName, setPlayerName, createRoom, joinRoom, connected, leaveRoom } = useGame();
   const [roomCode, setRoomCode] = useState('');
   const [mode, setMode] = useState<'select' | 'create' | 'join'>('select');
   const [stats, setStats] = useState({ activeRooms: 0, totalPlayers: 0 });
+
+  const handleBack = () => {
+    leaveRoom();
+  };
 
   // Fetch live stats
   useEffect(() => {
@@ -39,13 +43,25 @@ export default function Home() {
   };
 
   return (
-    <div className="min-h-screen flex flex-col items-center justify-center p-4 relative overflow-hidden">
+    <div className="min-h-screen flex flex-col items-center justify-center p-4 relative overflow-hidden bg-white dark:bg-deep-navy">
+      {/* Back button */}
+      <motion.button
+        initial={{ opacity: 0, x: -20 }}
+        animate={{ opacity: 1, x: 0 }}
+        onClick={handleBack}
+        className="fixed top-4 left-4 z-50 p-2 rounded-lg hover:bg-gray-100 dark:hover:bg-surface transition-colors group"
+      >
+        <svg className="w-6 h-6 text-gray-700 dark:text-white" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+          <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M10 19l-7-7m0 0l7-7m-7 7h18" />
+        </svg>
+      </motion.button>
+
       {/* Animated background particles */}
       <div className="absolute inset-0 overflow-hidden pointer-events-none">
         {[...Array(20)].map((_, i) => (
           <motion.div
             key={i}
-            className="absolute w-1 h-1 bg-cyber-cyan/30 rounded-full"
+            className="absolute w-1 h-1 bg-blue-500/30 dark:bg-cyber-cyan/30 rounded-full"
             initial={{
               x: Math.random() * (typeof window !== 'undefined' ? window.innerWidth : 1000),
               y: -10
@@ -74,7 +90,7 @@ export default function Home() {
         <h1 className="font-display text-5xl md:text-7xl font-black mb-4 gradient-text">
           PROMPTFORCES
         </h1>
-        <p className="text-text-secondary text-lg md:text-xl">
+        <p className="text-gray-600 dark:text-text-secondary text-lg md:text-xl">
           Where prompts become legends
         </p>
       </motion.div>
@@ -87,7 +103,7 @@ export default function Home() {
         className="w-full max-w-md mb-8"
       >
         <GlassPanel className="p-6">
-          <label className="block text-sm text-text-secondary mb-2">Your Name</label>
+          <label className="block text-sm text-gray-600 dark:text-text-secondary mb-2">Your Name</label>
           <input
             type="text"
             value={playerName}
@@ -116,13 +132,13 @@ export default function Home() {
             className="glass-panel-hover p-8 text-left disabled:opacity-50 disabled:cursor-not-allowed"
           >
             <div className="flex items-center gap-4 mb-4">
-              <div className="w-14 h-14 rounded-xl bg-cyber-cyan/20 flex items-center justify-center
-                            border border-cyber-cyan/40">
-                <span className="text-3xl">+</span>
+              <div className="w-14 h-14 rounded-xl bg-blue-500/20 dark:bg-cyber-cyan/20 flex items-center justify-center
+                            border border-blue-500/40 dark:border-cyber-cyan/40">
+                <span className="text-3xl text-blue-600 dark:text-cyan-400">+</span>
               </div>
-              <h2 className="font-display text-2xl text-cyber-cyan">Create Room</h2>
+              <h2 className="font-display text-2xl text-blue-600 dark:text-cyber-cyan">Create Room</h2>
             </div>
-            <p className="text-text-secondary">
+            <p className="text-gray-600 dark:text-text-secondary">
               Start a new game and invite friends with a room code
             </p>
           </motion.button>
@@ -136,13 +152,13 @@ export default function Home() {
             className="glass-panel-hover p-8 text-left disabled:opacity-50 disabled:cursor-not-allowed"
           >
             <div className="flex items-center gap-4 mb-4">
-              <div className="w-14 h-14 rounded-xl bg-hot-pink/20 flex items-center justify-center
-                            border border-hot-pink/40">
-                <span className="text-3xl">&#8594;</span>
+              <div className="w-14 h-14 rounded-xl bg-pink-500/20 dark:bg-hot-pink/20 flex items-center justify-center
+                            border border-pink-500/40 dark:border-hot-pink/40">
+                <span className="text-3xl text-pink-600 dark:text-hot-pink">&#8594;</span>
               </div>
-              <h2 className="font-display text-2xl text-hot-pink">Join Room</h2>
+              <h2 className="font-display text-2xl text-pink-600 dark:text-hot-pink">Join Room</h2>
             </div>
-            <p className="text-text-secondary">
+            <p className="text-gray-600 dark:text-text-secondary">
               Enter a room code to join an existing game
             </p>
           </motion.button>
@@ -157,11 +173,11 @@ export default function Home() {
           className="w-full max-w-md"
         >
           <GlassPanel className="p-6">
-            <h2 className="font-display text-2xl text-cyber-cyan mb-6 text-center">
+            <h2 className="font-display text-2xl text-blue-600 dark:text-cyber-cyan mb-6 text-center">
               Create Room
             </h2>
-            <p className="text-text-secondary text-center mb-6">
-              Ready to host a game as <span className="text-white font-semibold">{playerName}</span>?
+            <p className="text-gray-600 dark:text-text-secondary text-center mb-6">
+              Ready to host a game as <span className="text-gray-900 dark:text-white font-semibold">{playerName}</span>?
             </p>
             <div className="flex gap-4">
               <button
@@ -190,7 +206,7 @@ export default function Home() {
           className="w-full max-w-md"
         >
           <GlassPanel className="p-6">
-            <h2 className="font-display text-2xl text-hot-pink mb-6 text-center">
+            <h2 className="font-display text-2xl text-pink-600 dark:text-hot-pink mb-6 text-center">
               Join Room
             </h2>
             <input
@@ -228,12 +244,12 @@ export default function Home() {
         className="fixed bottom-8 left-1/2 -translate-x-1/2 flex gap-8"
       >
         <div className="text-center">
-          <div className="text-2xl font-bold text-cyber-cyan">{stats.activeRooms}</div>
-          <div className="text-xs text-text-muted uppercase tracking-wider">Active Rooms</div>
+          <div className="text-2xl font-bold text-blue-600 dark:text-cyber-cyan">{stats.activeRooms}</div>
+          <div className="text-xs text-gray-500 dark:text-text-muted uppercase tracking-wider">Active Rooms</div>
         </div>
         <div className="text-center">
-          <div className="text-2xl font-bold text-neon-green">{stats.totalPlayers}</div>
-          <div className="text-xs text-text-muted uppercase tracking-wider">Players Online</div>
+          <div className="text-2xl font-bold text-green-600 dark:text-neon-green">{stats.totalPlayers}</div>
+          <div className="text-xs text-gray-500 dark:text-text-muted uppercase tracking-wider">Players Online</div>
         </div>
       </motion.div>
     </div>

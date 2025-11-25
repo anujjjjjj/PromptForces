@@ -4,13 +4,17 @@
 
 @layer base {
   body {
-    @apply bg-deep-navy text-white font-body antialiased;
+    @apply bg-white dark:bg-deep-navy text-gray-900 dark:text-white font-body antialiased;
   }
 }
 
 @layer components {
   .glass-panel {
-    @apply bg-surface/70 backdrop-blur-md border border-white/10 rounded-xl;
+    @apply bg-white/70 dark:bg-surface/70 backdrop-blur-md border border-gray-200 dark:border-white/10 rounded-xl;
+    box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.1);
+  }
+
+  .dark .glass-panel {
     box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.37);
   }
 
@@ -19,35 +23,45 @@
   }
 
   .glass-panel-hover:hover {
-    @apply border-cyber-cyan/30 bg-surface/80;
+    @apply border-blue-500/30 dark:border-cyber-cyan/30 bg-white/80 dark:bg-surface/80;
+    box-shadow: 0 8px 32px 0 rgba(59, 130, 246, 0.15);
+  }
+
+  .dark .glass-panel-hover:hover {
     box-shadow: 0 8px 32px 0 rgba(0, 245, 255, 0.15);
   }
 
   .btn-primary {
-    @apply px-6 py-3 bg-gradient-to-r from-cyber-cyan to-cyan-400 text-deep-navy font-bold rounded-lg
+    @apply px-6 py-3 bg-gradient-to-r from-blue-600 to-cyan-500 dark:from-cyber-cyan dark:to-cyan-400
+           text-white dark:text-deep-navy font-bold rounded-lg
            transition-all duration-300 transform hover:scale-105 active:scale-95
-           shadow-lg shadow-cyber-cyan/25 hover:shadow-cyber-cyan/50;
+           shadow-lg shadow-blue-500/25 dark:shadow-cyber-cyan/25 hover:shadow-blue-500/50 dark:hover:shadow-cyber-cyan/50;
   }
 
   .btn-secondary {
-    @apply px-6 py-3 border-2 border-cyber-cyan text-cyber-cyan font-semibold rounded-lg
+    @apply px-6 py-3 border-2 border-blue-600 dark:border-cyber-cyan text-blue-600 dark:text-cyber-cyan font-semibold rounded-lg
            transition-all duration-300 transform hover:scale-105 active:scale-95
-           hover:bg-cyber-cyan/10;
+           hover:bg-blue-50 dark:hover:bg-cyber-cyan/10;
   }
 
   .btn-danger {
-    @apply px-6 py-3 bg-gradient-to-r from-hot-pink to-pink-500 text-white font-bold rounded-lg
+    @apply px-6 py-3 bg-gradient-to-r from-pink-600 to-pink-500 dark:from-hot-pink dark:to-pink-500 text-white font-bold rounded-lg
            transition-all duration-300 transform hover:scale-105 active:scale-95
-           shadow-lg shadow-hot-pink/25 hover:shadow-hot-pink/50;
+           shadow-lg shadow-pink-500/25 dark:shadow-hot-pink/25 hover:shadow-pink-500/50 dark:hover:shadow-hot-pink/50;
   }
 
   .input-field {
-    @apply w-full px-4 py-3 bg-surface border border-white/20 rounded-lg text-white
-           placeholder-text-muted focus:outline-none focus:border-cyber-cyan
+    @apply w-full px-4 py-3 bg-gray-50 dark:bg-surface border border-gray-300 dark:border-white/20 rounded-lg
+           text-gray-900 dark:text-white placeholder-gray-400 dark:placeholder-text-muted
+           focus:outline-none focus:border-blue-500 dark:focus:border-cyber-cyan
            transition-colors duration-300;
   }
 
   .input-field:focus {
+    box-shadow: 0 0 20px rgba(59, 130, 246, 0.2);
+  }
+
+  .dark .input-field:focus {
     box-shadow: 0 0 20px rgba(0, 245, 255, 0.2);
   }
 
@@ -60,7 +74,7 @@
   }
 
   .gradient-text {
-    @apply bg-gradient-to-r from-cyber-cyan via-purple-400 to-hot-pink bg-clip-text text-transparent;
+    @apply bg-gradient-to-r from-blue-600 via-purple-500 to-pink-600 dark:from-cyber-cyan dark:via-purple-400 dark:to-hot-pink bg-clip-text text-transparent;
   }
 }
 

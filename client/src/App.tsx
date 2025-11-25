@@ -1,5 +1,7 @@
 import { AnimatePresence, motion } from 'framer-motion';
 import { GameProvider, useGame } from './context/GameContext';
+import { ThemeProvider } from './context/ThemeContext';
+import Landing from './views/Landing';
 import Home from './views/Home';
 import Lobby from './views/Lobby';
 import Game from './views/Game';
@@ -7,12 +9,12 @@ import Judging from './views/Judging';
 import Results from './views/Results';
 
 function GameViews() {
-  const { currentView, error, clearError, connected } = useGame();
+  const { currentView, error, clearError, connected, navigateToHome } = useGame();
 
   return (
-    <div className="min-h-screen bg-deep-navy">
-      {/* Connection status indicator */}
-      {!connected && (
+    <div className="min-h-screen bg-white dark:bg-deep-navy transition-colors duration-300">
+      {/* Connection status indicator - only show on game views */}
+      {!connected && currentView !== 'landing' && (
         <motion.div
           initial={{ opacity: 0, y: -50 }}
           animate={{ opacity: 1, y: 0 }}
@@ -48,6 +50,7 @@ function GameViews() {
           exit={{ opacity: 0, y: -20 }}
           transition={{ duration: 0.3 }}
         >
+          {currentView === 'landing' && <Landing onGetStarted={navigateToHome} />}
           {currentView === 'home' && <Home />}
           {currentView === 'lobby' && <Lobby />}
           {currentView === 'game' && <Game />}
@@ -61,8 +64,10 @@ function GameViews() {
 
 export default function App() {
   return (
-    <GameProvider>
-      <GameViews />
-    </GameProvider>
+    <ThemeProvider>
+      <GameProvider>
+        <GameViews />
+      </GameProvider>
+    </ThemeProvider>
   );
 }
